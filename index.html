@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Future Doctor ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow:hidden;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+
+      background:
+      radial-gradient(circle at top left,#ffd6e8 0%,transparent 25%),
+      radial-gradient(circle at bottom right,#d8c7ff 0%,transparent 25%),
+      linear-gradient(135deg,#fff7fb,#f7f4ff,#eef9ff);
+    }
+
+    /* Floating Hearts */
+
+    .heart{
+      position:absolute;
+      color:#ff6b9d;
+      animation:float 7s linear infinite;
+      opacity:0.35;
+      user-select:none;
+      cursor:pointer;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0.6);
+      }
+
+      100%{
+        transform:translateY(-120vh) scale(1.2);
+      }
+    }
+
+    /* ECG Line */
+
+    .ecg{
+      position:absolute;
+      width:100%;
+      height:120px;
+      bottom:20px;
+      opacity:0.15;
+    }
+
+    .container{
+      width:90%;
+      max-width:780px;
+      position:relative;
+      z-index:10;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.78);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.4);
+
+      padding:50px;
+      border-radius:35px;
+
+      text-align:center;
+
+      box-shadow:0 15px 45px rgba(255,105,180,0.15);
+
+      position:relative;
+      overflow:hidden;
+
+      animation:fadeIn 1s ease;
+    }
+
+    .card{
+  background:rgba(255,255,255,0.78);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.4);
+
+  padding:50px;
+  border-radius:35px;
+
+  text-align:center;
+
+  box-shadow:0 15px 45px rgba(255,105,180,0.15);
+
+  position:relative;
+
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  max-height:90vh;
+
+  animation:fadeIn 1s ease;
+}
+
+    .doctor-icon{
+      font-size:58px;
+      margin-bottom:20px;
+      animation:pulse 2s infinite;
+    }
+
+    h1{
+      color:#ff4f87;
+      font-size:42px;
+      margin-bottom:25px;
+    }
+
+    p{
+      color:#555;
+      font-size:18px;
+      line-height:1.9;
+      margin-bottom:30px;
+      white-space:pre-line;
+    }
+
+    button{
+      background:linear-gradient(135deg,#ff5f96,#ff8fb8);
+      border:none;
+      color:white;
+      padding:15px 35px;
+      border-radius:40px;
+      cursor:pointer;
+      font-size:17px;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(255,105,180,0.3);
+    }
+
+    button:hover{
+      transform:translateY(-3px) scale(1.03);
+    }
+
+    .btns{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .doctor-card{
+      background:#fff1f8;
+      border:2px dashed #ff9ec2;
+      border-radius:25px;
+      padding:22px;
+      margin-bottom:30px;
+      text-align:left;
+    }
+
+    .doctor-card p{
+      margin-bottom:10px;
+      font-size:16px;
+    }
+
+    .timeline{
+      background:#fff1f8;
+      padding:22px;
+      border-radius:22px;
+      margin-bottom:30px;
+    }
+
+    .timeline h3{
+      color:#ff4f87;
+      margin-bottom:10px;
+    }
+
+    .final-image{
+      width:100%;
+      border-radius:25px;
+      margin-bottom:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.15);
+
+      animation:floatImage 4s ease-in-out infinite;
+    }
+
+    .hidden-message{
+      position:absolute;
+      top:30px;
+      left:50%;
+      transform:translateX(-50%);
+      background:white;
+      padding:12px 25px;
+      border-radius:30px;
+      color:#ff4f87;
+      font-weight:600;
+      display:none;
+      z-index:30;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .nostalgic-img{
+
+  filter:
+  brightness(0.88)
+  sepia(0.12)
+  saturate(0.9);
+
+  opacity:0.96;
+
+  animation:slowFloat 5s ease-in-out infinite;
+}
+
+@keyframes slowFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-8px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    @keyframes floatImage{
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .card{
+        padding:35px 25px;
+      }
+
+      h1{
+        font-size:32px;
+      }
+
+      p{
+        font-size:16px;
+      }
+
+    }
+
+  </style>
+
+
+<body>
+
+  <!-- Hidden Love Notes -->
+
+  <div class="hidden-message" id="hiddenMessage"></div>
+
+  <!-- Floating Hearts -->
+
+  <script>
+
+    for(let i=0;i<28;i++){
+
+      const heart=document.createElement('div');
+
+      heart.classList.add('heart');
+
+      heart.innerHTML='❤️';
+
+      heart.style.left=Math.random()*100+'vw';
+
+      heart.style.animationDuration=(5+Math.random()*6)+'s';
+
+      heart.style.fontSize=(16+Math.random()*25)+'px';
+
+      heart.addEventListener('click',()=>{
+
+        const msgs=[
+          "I'm proud of you ❤️",
+          "Future Dr. Queen 👩‍⚕️",
+          "You can do this ✨",
+          "I love you forever ❤️",
+          "My future doctor 🌸"
+        ];
+
+        const hidden=document.getElementById('hiddenMessage');
+
+        hidden.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+
+        hidden.style.display='block';
+
+        setTimeout(()=>{
+          hidden.style.display='none';
+        },2000);
+
+      });
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- ECG Line -->
+
+  <svg class="ecg" viewBox="0 0 1440 320">
+
+    <path
+      fill="none"
+      stroke="#ff4f87"
+      stroke-width="5"
+
+      d="M0 160 L120 160 L180 160 L220 80 L260 240 L320 120 L380 160 L500 160 L560 160 L600 100 L640 220 L700 160 L1440 160"
+
+    />
+
+  </svg>
+
+  <!-- Main Card -->
+
+  <div class="container">
+
+    <div class="card">
+
+      <div class="doctor-icon">👩‍⚕️</div>
+
+      <h1 id="title"></h1>
+
+      <p id="text"></p>
+
+      <div id="extra"></div>
+
+      <div class="btns">
+
+        <button onclick="prevPage()">
+          ⬅ Back
+        </button>
+
+        <button onclick="nextPage()" id="btn"></button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const pages = [
+
+      {
+        title:"Hey Future Doctor 👩‍⚕️",
+
+        text:"I made something special for you... I hope you like it ❤️",
+
+        button:"Click Here"
+      },
+
+      {
+        title:"The Beginning Of Your Dream ✨",
+
+        text:"From Monday onwards, you'll start chasing the dream you've always wanted. I know it won't be easy... there will be long nights, stress, and tired days. But I also know one thing — one day, you'll wear that white coat proudly, and the whole world will see the amazing doctor I already see in you ❤️",
+
+        button:"Next Message"
+      },
+
+      {
+        title:"For My Future Doctor ❤️",
+
+        text:"While you spend your life healing people, saving smiles, and caring for hearts... I'll always be here to take care of yours. Your happiness, your stress, your tears, your smile — all of it matters to me forever.",
+
+        button:"Next"
+      },
+
+      {
+        title:"Why I Believe In You 🌸",
+
+        text:"Because I've seen your strength on the days you felt weak. Because your heart is genuinely kind. Because you never stop trying even when things get hard. And because you were born to become someone truly special — my future doctor 👩‍⚕️❤️",
+
+        button:"Continue",
+
+        extra:`
+
+        <div class="doctor-card">
+
+          <p><strong>Name:</strong> Dr. Aanya Rai ❤️</p>
+
+          <p><strong>Department:</strong> Healing Hearts </p>
+
+          <p><strong>Status:</strong> Future Doctor 👩‍⚕️</p>
+
+        </div>
+
+        `
+      },
+
+      {
+        title:"Prescription From Me To My Baby 💌",
+
+        text:"Take care of yourself properly.\n\nEat on time 🍜\nSleep enough 😴\nDrink water 💧\nDon't stress too much 🌸\nAnd whenever things feel hard...\nremember that I'm always beside you ❤️",
+
+        button:"Next",
+
+        extra:`
+
+        <div class="doctor-card">
+
+          <p><strong>Prescription:</strong></p>
+
+          <p>Medicine: Unlimited Love ❤️</p>
+
+          <p>Dose: Morning, Afternoon, Night 😚</p>
+
+          <p>Duration: Forever ✨</p>
+
+        </div>
+
+        `
+      },
+
+      {
+title:"The Future I See With You 🌸",
+
+text:"I can already imagine us years later... you in your white coat, tired after a long day at the hospital, and me still looking at you the same way I do now — completely proud and completely in love ❤️",
+
+button:"Next",
+
+extra:`
+
+
+
+`
+},
+
+{
+title:"We Finally Made It 🎓❤️",
+
+text:"It feels unreal looking at you today...\n\nAfter all those sleepless nights, breakdowns, stress, exams, and sacrifices...\nyou finally made it.\n\nAnd standing there watching you smile in your graduation gown...\nI realize I've been watching my dream girl slowly become the woman she's always wanted to be.\n\nMy future doctor.\nMy home.\nMy forever ❤️",
+
+button:"Replay",
+
+extra:`
+
+<img
+class="final-image nostalgic-img"
+
+src="photo1.jpeg">
+
+`
+
+}
+    ];
+
+    let currentPage = 0;
+
+    function showPage(){
+
+      document.getElementById('title').innerText =
+      pages[currentPage].title;
+
+      document.getElementById('text').innerText =
+      pages[currentPage].text;
+
+      document.getElementById('btn').innerText =
+      pages[currentPage].button;
+
+      document.getElementById('extra').innerHTML =
+      pages[currentPage].extra || '';
+
+    }
+
+    function nextPage(){
+
+      currentPage++;
+
+      if(currentPage >= pages.length){
+
+        currentPage = 0;
+
+      }
+
+      showPage();
+
+    }
+
+    function prevPage(){
+
+      currentPage--;
+
+      if(currentPage < 0){
+
+        currentPage = pages.length - 1;
+
+      }
+
+      showPage();
+
+    }
+
+    showPage();
+
+  </script>
+
+    <!-- Background Music -->
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+
+    document.body.addEventListener('click', () => {
+
+      document.getElementById('bgMusic').play();
+
+    }, { once: true });
+
+  </script>
+
+  <script>
+
+const music = document.getElementById('bgMusic');
+
+music.volume = 0.35;
+
+</script>
+
+</body>
+</html>
